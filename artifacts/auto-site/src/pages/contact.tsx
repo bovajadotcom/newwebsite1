@@ -86,7 +86,7 @@ export default function Contact() {
                 className="flex-1 py-3 bg-[#25D366]/10 text-[#25D366] border border-[#25D366]/20 rounded font-medium flex items-center justify-center gap-2 hover:bg-[#25D366]/20 transition-colors">
                 <MessageCircle size={18} /> WhatsApp
               </a>
-              <a href="https://t.me/bovajacars" target="_blank" rel="noreferrer"
+              <a href="https://t.me/vineurocarmanager" target="_blank" rel="noreferrer"
                 className="flex-1 py-3 bg-[#0088cc]/10 text-[#0088cc] border border-[#0088cc]/20 rounded font-medium flex items-center justify-center gap-2 hover:bg-[#0088cc]/20 transition-colors">
                 <MessageCircle size={18} /> Telegram
               </a>
