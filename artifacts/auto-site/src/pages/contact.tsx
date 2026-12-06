@@ -68,7 +68,7 @@ export default function Contact() {
               <div className="p-6 bg-card border border-border/50 rounded-xl">
                 <Mail className="text-primary mb-4" size={24} />
                 <h3 className="text-brand-black font-bold mb-2">{t("contact.email")}</h3>
-                <a href="mailto:info@bovaja.com" className="text-muted-foreground hover:text-primary transition-colors text-sm break-all">info@bovaja.com</a>
+                <a href="mailto:vineurocar@gmail.com" className="text-muted-foreground hover:text-primary transition-colors text-sm break-all">vineurocar@gmail.com</a>
               </div>
               <div className="p-6 bg-card border border-border/50 rounded-xl sm:col-span-2">
                 <MapPin className="text-primary mb-4" size={24} />
