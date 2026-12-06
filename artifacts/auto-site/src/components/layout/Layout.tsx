@@ -275,7 +275,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 </li>
                 <li className="flex items-center gap-2 hover:text-white transition-colors">
                   <Mail size={13} />
-                  <a href="mailto:info@bovaja.com">info@bovaja.com</a>
+                  <a href="mailto:vineurocar@gmail.com">vineurocar@gmail.com</a>
                 </li>
                 <li className="flex items-start gap-2">
                   <MessageCircle size={13} className="mt-0.5 shrink-0" />
