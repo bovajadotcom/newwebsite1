@@ -218,7 +218,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   className="w-8 h-8 rounded-lg bg-[#25D366]/10 flex items-center justify-center text-[#25D366] hover:bg-[#25D366]/20 transition-colors" title="WhatsApp">
                   <MessageCircle size={14} />
                 </a>
-                <a href="https://t.me/bovajacars" target="_blank" rel="noreferrer"
+                <a href="https://t.me/vineurocarmanager" target="_blank" rel="noreferrer"
                   className="w-8 h-8 rounded-lg bg-[#0088cc]/10 flex items-center justify-center text-[#0088cc] hover:bg-[#0088cc]/20 transition-colors" title="Telegram">
                   <MessageCircle size={14} />
                 </a>
