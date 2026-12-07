@@ -354,7 +354,7 @@ export default function Home() {
             {[
               { icon: BadgeCheck, text: t("home.feature1.title"), sub: t("home.feature1.sub") },
               { icon: Truck,      text: t("home.feature2.title"), sub: t("home.feature2.sub") },
-              { icon: Award,      text: t("home.feature3.title"), sub: t("home.feature3.sub") },
+              { icon: Award,      text: lang === "ru" ? "Фиксированная комиссия" : lang === "pl" ? "Stała prowizja" : lang === "lt" ? "Fiksuotas mokestis" : "Fixed commission", sub: lang === "ru" ? "1 000 BYN за автомобиль" : lang === "pl" ? "1 000 BYN za samochód" : lang === "lt" ? "1 000 BYN už automobilį" : "1,000 BYN per vehicle" },
             ].map(({ icon: Icon, text, sub }, i) => (
               <div key={i} className={`flex items-start gap-2 sm:gap-3 ${i > 0 ? "sm:border-l sm:border-white/[0.07] sm:pl-6" : ""}`}>
                 <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-xl bg-white/[0.07] flex items-center justify-center shrink-0 mt-0.5">
@@ -369,36 +369,6 @@ export default function Home() {
           </motion.div>
         </motion.div>
       </div>
-      {/* FIXED SERVICE FEE */}
-      <section className="px-4 py-10 md:py-14 bg-slate-950">
-        <div className="container mx-auto max-w-6xl">
-          <motion.div
-            {...fadeIn}
-            className="relative overflow-hidden rounded-2xl border border-brand-red/30 bg-gradient-to-r from-[#191919] via-[#222] to-[#171717] px-6 py-8 md:px-10 md:py-9"
-          >
-            <div className="absolute -right-10 -top-16 h-56 w-56 rounded-full bg-brand-red/10 blur-3xl pointer-events-none" />
-            <div className="relative z-10 flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
-              <div>
-                <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-brand-red">
-                  {lang === "ru" ? "Прозрачные условия сотрудничества" : lang === "pl" ? "Przejrzyste warunki współpracy" : lang === "lt" ? "Skaidrios bendradarbiavimo sąlygos" : "Transparent cooperation terms"}
-                </p>
-                <h2 className="text-2xl md:text-3xl font-bold text-white">
-                  {lang === "ru" ? "Фиксированная комиссия" : lang === "pl" ? "Stała prowizja" : lang === "lt" ? "Fiksuotas mokestis" : "Fixed commission"}
-                </h2>
-                <p className="mt-2 max-w-2xl text-sm md:text-base text-slate-300">
-                  {lang === "ru" ? "Одна понятная сумма за посреднические услуги — без скрытых платежей." : lang === "pl" ? "Jedna, jasno określona opłata za usługi pośrednictwa — bez ukrytych kosztów." : lang === "lt" ? "Viena aiški tarpininkavimo paslaugų kaina — be paslėptų mokesčių." : "One clear fee for intermediary services — with no hidden charges."}
-                </p>
-              </div>
-              <div className="shrink-0 rounded-xl border border-brand-red/40 bg-brand-red/10 px-6 py-4 text-center">
-                <p className="text-3xl md:text-4xl font-black tracking-tight text-white">1 000 BYN</p>
-                <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-slate-300">
-                  {lang === "ru" ? "за автомобиль" : lang === "pl" ? "za samochód" : lang === "lt" ? "už automobilį" : "per vehicle"}
-                </p>
-              </div>
-            </div>
-          </motion.div>
-        </div>
-      </section>
       {/* ── SECTION DIVIDER: Hero → Partners ── */}
       <div className="h-px bg-gradient-to-r from-transparent via-slate-300 to-transparent" />
       {/* AUCTION PARTNERS */}
