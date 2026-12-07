@@ -59,15 +59,17 @@ export default function Popular() {
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
-      <section className="relative py-20 border-b border-border/50 overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <img
-            src={`${import.meta.env.BASE_URL}kartinka.png`}
-            alt="Popular Cars"
-            className="w-full h-full object-cover object-center"
-            style={{ filter: "brightness(0.4) saturate(0.85)" }}
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-background/30 to-background" />
+      <section
+        className="relative py-20 border-b border-border/50 overflow-hidden"
+        style={{
+          background:
+            "radial-gradient(ellipse at 18% 30%, rgba(209,39,50,0.22) 0%, transparent 42%), radial-gradient(ellipse at 82% 78%, rgba(55,75,105,0.28) 0%, transparent 46%), linear-gradient(125deg, #090b10 0%, #171b24 48%, #080a0f 100%)",
+        }}
+      >
+        <div className="absolute inset-0 z-0 pointer-events-none">
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.05)_0%,rgba(0,0,0,0.18)_100%)]" />
+          <div className="absolute -left-24 -top-32 h-80 w-80 rounded-full bg-brand-red/10 blur-3xl" />
+          <div className="absolute -right-20 -bottom-40 h-96 w-96 rounded-full bg-slate-400/10 blur-3xl" />
         </div>
         <div className="container mx-auto px-4 text-center max-w-3xl relative z-10">
           <motion.div {...fadeIn}>
