@@ -80,13 +80,18 @@ export default function Business() {
     <div className="w-full bg-white text-brand-black">
 
       {/* ── HERO ── */}
-      <section className="relative py-28 overflow-hidden">
-        <img
-          src={`${import.meta.env.BASE_URL}kartinka.png`}
-          alt="Fleet"
-          className="absolute inset-0 w-full h-full object-cover object-center"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#111111]/70 via-[#111111]/60 to-[#111111]" />
+      <section
+        className="relative py-28 overflow-hidden"
+        style={{
+          background:
+            "radial-gradient(ellipse at 18% 30%, rgba(209,39,50,0.22) 0%, transparent 42%), radial-gradient(ellipse at 82% 78%, rgba(55,75,105,0.28) 0%, transparent 46%), linear-gradient(125deg, #090b10 0%, #171b24 48%, #080a0f 100%)",
+        }}
+      >
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.05)_0%,rgba(0,0,0,0.18)_100%)]" />
+          <div className="absolute -left-24 -top-32 h-80 w-80 rounded-full bg-brand-red/10 blur-3xl" />
+          <div className="absolute -right-20 -bottom-40 h-96 w-96 rounded-full bg-slate-400/10 blur-3xl" />
+        </div>
         <div className="relative container mx-auto px-4 max-w-5xl text-center">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-50 text-brand-red text-xs font-bold uppercase mb-6 border border-red-100">
