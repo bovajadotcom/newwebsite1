@@ -103,7 +103,7 @@ export default function Services() {
                 <div className="w-11 h-11 rounded-xl bg-red-50 border border-red-100 flex items-center justify-center">
                   <Search className="text-brand-red" size={20} />
                 </div>
-                <span className="text-2xl font-bold text-brand-red">{t("services.sourcing.price")}</span>
+                <span className="text-2xl font-bold text-brand-red">1 000 BYN</span>
               </div>
               <h2 className="text-xl font-bold text-brand-black mb-3">{t("services.sourcing.title")}</h2>
               <p className="text-slate-600 text-sm leading-relaxed mb-5">{t("services.sourcing.desc")}</p>
