@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { Menu, X, ChevronRight, Heart, Phone, Mail, MessageCircle, MapPin, Instagram, Music2, AtSign, Send } from "lucide-react";
+import { Menu, X, ChevronRight, Heart, Phone, Mail, MessageCircle, MapPin, Instagram, Facebook, Music2, AtSign, Send } from "lucide-react";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLanguage } from "@/lib/i18n";
@@ -220,22 +220,25 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 vineurocar.com ↗
               </a>
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 sm:gap-3">
               {[
                 { label: "TikTok", href: "https://www.tiktok.com/@vineurocar", Icon: Music2 },
                 { label: "Instagram", href: "https://www.instagram.com/vineurocar/", Icon: Instagram },
                 { label: "Threads", href: "https://www.threads.com/@vineurocar", Icon: AtSign },
                 { label: "Telegram", href: "https://t.me/vineurocar", Icon: Send },
-              ].map(({ label, href, Icon }) => (
+                { label: "Facebook", href: null, Icon: Facebook, inactive: true },
+              ].map(({ label, href, Icon, inactive }) => (
                 <a
                   key={label}
-                  href={href}
+                  href={href ?? undefined}
+                  aria-disabled={inactive || undefined}
+                  tabIndex={inactive ? -1 : undefined}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`VIN EURO CAR on ${label}`}
-                  className="group flex items-center justify-center sm:justify-start gap-2.5 rounded-xl border border-white/[0.08] bg-white/[0.025] px-3 py-3 text-white/85 hover:text-white hover:border-brand-red/50 hover:bg-white/[0.07] transition-all"
+                  className={inactive ? "group flex items-center justify-center sm:justify-start gap-2.5 rounded-xl border border-white/[0.05] bg-white/[0.015] px-3 py-3 text-white/35 cursor-default transition-all" : "group flex items-center justify-center sm:justify-start gap-2.5 rounded-xl border border-white/[0.08] bg-white/[0.025] px-3 py-3 text-white/85 hover:text-white hover:border-brand-red/50 hover:bg-white/[0.07] transition-all"}
                 >
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/[0.07] text-brand-red group-hover:bg-brand-red group-hover:text-white transition-colors">
+                  <span className={inactive ? "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/[0.04] text-white/30 transition-colors" : "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/[0.07] text-brand-red group-hover:bg-brand-red group-hover:text-white transition-colors"}>
                     <Icon size={17} strokeWidth={2} />
                   </span>
                   <span className="text-xs sm:text-sm font-semibold">{label}</span>
