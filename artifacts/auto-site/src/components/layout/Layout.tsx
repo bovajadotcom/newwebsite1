@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { Menu, X, ChevronRight, Heart, Phone, Mail, MessageCircle, MapPin, Instagram, Facebook, Music2, AtSign, Send } from "lucide-react";
+import { Menu, X, ChevronRight, Heart, Phone, Mail, MessageCircle, MapPin, Instagram, Music2, AtSign, Send } from "lucide-react";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLanguage } from "@/lib/i18n";
@@ -220,13 +220,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 vineurocar.com ↗
               </a>
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 sm:gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
               {[
                 { label: "TikTok", href: "https://www.tiktok.com/@vineurocar", Icon: Music2 },
                 { label: "Instagram", href: "https://www.instagram.com/vineurocar/", Icon: Instagram },
                 { label: "Threads", href: "https://www.threads.com/@vineurocar", Icon: AtSign },
                 { label: "Telegram", href: "https://t.me/vineurocar", Icon: Send },
-                { label: "Facebook", href: "https://www.facebook.com/vineurocar", Icon: Facebook },
               ].map(({ label, href, Icon }) => (
                 <a
                   key={label}
