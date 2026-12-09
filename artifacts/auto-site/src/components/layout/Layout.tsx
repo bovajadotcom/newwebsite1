@@ -329,23 +329,30 @@ export function Layout({ children }: { children: React.ReactNode }) {
             {/* Location */}
             <div>
               <h4 className="text-white font-semibold mb-5 text-sm uppercase tracking-wider">{t("footer.location")}</h4>
-              <div className="flex items-start gap-2 text-sm text-muted-foreground mb-4">
-                <MapPin size={13} className="mt-0.5 shrink-0 text-primary" />
+              <div className="space-y-4 text-sm text-muted-foreground">
                 <div>
-                  <div className="text-white text-xs font-semibold mb-1">Gariūnai Car Market</div>
-                  <div>Site 309A</div>
-                  <div>Gariūnų g. 49</div>
-                  <div>Vilnius, 02300</div>
-                  <div>Lithuania</div>
+                  <div className="text-white text-xs font-semibold mb-1">{lang === "ru" ? "Наш офис" : lang === "pl" ? "Nasze biuro" : lang === "lt" ? "Mūsų biuras" : "Our office"}</div>
+                  <div>Vitebsk, Belarus</div>
+                </div>
+                <div className="flex items-start gap-2">
+                  <MapPin size={13} className="mt-0.5 shrink-0 text-primary" />
+                  <div>
+                    <div className="text-white text-xs font-semibold mb-1">{lang === "ru" ? "Автопаркинг в Европе" : lang === "pl" ? "Parking samochodowy w Europie" : lang === "lt" ? "Automobilių aikštelė Europoje" : "European car parking"}</div>
+                    <div className="text-white/90">Gariūnai Car Market</div>
+                    <div>Site 309A</div>
+                    <div>Gariūnų g. 49</div>
+                    <div>Vilnius, 02300 Vilniaus m. sav.</div>
+                    <div>Lithuania</div>
+                  </div>
                 </div>
               </div>
               <a
-                href="https://maps.google.com/?q=Gariu%CC%B3nu%CC%B3+g.+49,+Vilnius"
+                href="https://maps.google.com/?q=Gari%C5%ABn%C5%B3+g.+49,+Vilnius+02300"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline"
+                className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline mt-4"
               >
-                <MapPin size={11} /> Open in Google Maps
+                <MapPin size={11} /> {lang === "ru" ? "Открыть автопаркинг на карте" : lang === "pl" ? "Otwórz parking na mapie" : lang === "lt" ? "Atidaryti aikštelę žemėlapyje" : "Open parking in Google Maps"}
               </a>
             </div>
           </div>
