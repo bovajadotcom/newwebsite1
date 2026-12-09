@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { Menu, X, ChevronRight, Heart, Phone, Mail, MessageCircle, MapPin } from "lucide-react";
+import { Menu, X, ChevronRight, Heart, Phone, Mail, MessageCircle, MapPin, Instagram, Facebook, Music2, AtSign, Send } from "lucide-react";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLanguage } from "@/lib/i18n";
@@ -205,6 +205,48 @@ export function Layout({ children }: { children: React.ReactNode }) {
       {/* ══ FOOTER ══ */}
       <footer className="bg-brand-black text-white border-t border-brand-gray/20 pt-16 pb-8 mt-4">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Social media — shared across every page */}
+          <section aria-label="VIN EURO CAR social media" className="mb-12 rounded-2xl border border-white/[0.08] bg-white/[0.035] px-5 py-5 sm:px-7 sm:py-6">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-5">
+              <div>
+                <h3 className="text-white text-base sm:text-lg font-bold">
+                  {lang === "ru" ? "Мы в социальных сетях" : lang === "pl" ? "Znajdź nas w mediach społecznościowych" : lang === "lt" ? "Sekite mus socialiniuose tinkluose" : "Find us on social media"}
+                </h3>
+                <p className="text-muted-foreground text-xs sm:text-sm mt-1">
+                  {lang === "ru" ? "Следите за новостями VIN EURO CAR" : lang === "pl" ? "Bądź na bieżąco z VIN EURO CAR" : lang === "lt" ? "Sekite VIN EURO CAR naujienas" : "Follow the latest from VIN EURO CAR"}
+                </p>
+              </div>
+              <a href="https://vineurocar.com/" target="_blank" rel="noreferrer" className="text-xs font-semibold text-brand-red hover:text-white transition-colors whitespace-nowrap">
+                vineurocar.com ↗
+              </a>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 sm:gap-3">
+              {[
+                { label: "TikTok", href: "https://www.tiktok.com/@vineurocar", Icon: Music2 },
+                { label: "Instagram", href: "https://www.instagram.com/vineurocar/", Icon: Instagram },
+                { label: "Threads", href: "https://www.threads.com/@vineurocar", Icon: AtSign },
+                { label: "Telegram", href: "https://t.me/vineurocar", Icon: Send },
+                { label: "Facebook", href: null, Icon: Facebook, inactive: true },
+              ].map(({ label, href, Icon, inactive }) => (
+                <a
+                  key={label}
+                  href={href ?? undefined}
+                  aria-disabled={inactive || undefined}
+                  tabIndex={inactive ? -1 : undefined}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`VIN EURO CAR on ${label}`}
+                  className={inactive ? "group flex items-center justify-center sm:justify-start gap-2.5 rounded-xl border border-white/[0.05] bg-white/[0.015] px-3 py-3 text-white/35 cursor-default transition-all" : "group flex items-center justify-center sm:justify-start gap-2.5 rounded-xl border border-white/[0.08] bg-white/[0.025] px-3 py-3 text-white/85 hover:text-white hover:border-brand-red/50 hover:bg-white/[0.07] transition-all"}
+                >
+                  <span className={inactive ? "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/[0.04] text-white/30 transition-colors" : "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/[0.07] text-brand-red group-hover:bg-brand-red group-hover:text-white transition-colors"}>
+                    <Icon size={17} strokeWidth={2} />
+                  </span>
+                  <span className="text-xs sm:text-sm font-semibold">{label}</span>
+                </a>
+              ))}
+            </div>
+          </section>
+
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 mb-14">
 
             {/* Brand */}
