@@ -10,6 +10,17 @@ type Status = "idle" | "loading" | "success" | "error";
 
 export default function Contact() {
   const { t, lang } = useLanguage();
+  const officeLabel = lang === "ru" ? "Наш офис" : lang === "pl" ? "Nasze biuro" : lang === "lt" ? "Mūsų biuras" : "Our office";
+  const parkingLabel = lang === "ru" ? "Автопаркинг в Европе" : lang === "pl" ? "Parking samochodowy w Europie" : lang === "lt" ? "Automobilių aikštelė Europoje" : "European car parking";
+  const locationsBadge = lang === "ru" ? "Наши локации" : lang === "pl" ? "Nasze lokalizacje" : lang === "lt" ? "Mūsų vietos" : "Our locations";
+  const locationsTitle = lang === "ru" ? "Офис и автопаркинг" : lang === "pl" ? "Biuro i parking" : lang === "lt" ? "Biuras ir automobilių aikštelė" : "Office & car parking";
+  const locationsDescription = lang === "ru"
+    ? "Наш офис находится в Витебске, а автомобили в Европе можно посмотреть на автопаркинге в Вильнюсе."
+    : lang === "pl"
+      ? "Nasze biuro znajduje się w Witebsku, a samochody w Europie można obejrzeć na parkingu w Wilnie."
+      : lang === "lt"
+        ? "Mūsų biuras yra Vitebske, o automobilius Europoje galima apžiūrėti aikštelėje Vilniuje."
+        : "Our office is in Vitebsk, while vehicles in Europe can be viewed at our car parking in Vilnius.";
   const [status, setStatus] = useState<Status>("idle");
   const [prefLang, setPrefLang] = useState<PreferredLanguage>(() => langFromLocale(lang));
   const [consent, setConsent] = useState(false);
@@ -70,12 +81,19 @@ export default function Contact() {
                 <h3 className="text-brand-black font-bold mb-2">{t("contact.email")}</h3>
                 <a href="mailto:vineurocar@gmail.com" className="text-muted-foreground hover:text-primary transition-colors text-sm break-all">vineurocar@gmail.com</a>
               </div>
-              <div className="p-6 bg-card border border-border/50 rounded-xl sm:col-span-2">
+              <div className="p-6 bg-card border border-border/50 rounded-xl">
                 <MapPin className="text-primary mb-4" size={24} />
-                <h3 className="text-brand-black font-bold mb-2">{t("contact.location")}</h3>
+                <h3 className="text-brand-black font-bold mb-2">{officeLabel}</h3>
+                <p className="text-muted-foreground text-sm">Vitebsk, Belarus</p>
+              </div>
+              <div className="p-6 bg-card border border-border/50 rounded-xl">
+                <MapPin className="text-primary mb-4" size={24} />
+                <h3 className="text-brand-black font-bold mb-2">{parkingLabel}</h3>
                 <p className="text-muted-foreground text-sm">
-                  Gariūnai Car Market, Site 309A<br />
-                  Gariūnų g. 49, Vilnius 02300<br />
+                  <span className="text-brand-black font-semibold">Gariūnai Car Market</span><br />
+                  Site 309A<br />
+                  Gariūnų g. 49<br />
+                  Vilnius, 02300 Vilniaus m. sav.<br />
                   Lithuania
                 </p>
               </div>
@@ -174,22 +192,32 @@ export default function Contact() {
         >
           <div className="text-center mb-10">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-semibold mb-4 animate-pulse shadow-[0_0_12px_rgba(209,39,50,0.2)] hover:shadow-[0_0_20px_rgba(209,39,50,0.32)] transition-shadow duration-500" style={{ animationDuration: "3s" }}>
-              <MapPin size={13} /> {t("contact.visitUs")}
+              <MapPin size={13} /> {locationsBadge}
             </span>
-            <h2 className="text-3xl md:text-4xl font-black text-brand-black mb-3">{t("contact.findUs")}</h2>
+            <h2 className="text-3xl md:text-4xl font-black text-brand-black mb-3">{locationsTitle}</h2>
             <p className="text-muted-foreground max-w-xl mx-auto">
-              {t("contact.officeDesc")}
+              {locationsDescription}
             </p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
             <div className="lg:col-span-1 space-y-5">
               <div className="p-6 rounded-2xl bg-card border border-border/50">
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
+                    <MapPin size={18} className="text-primary" />
+                  </div>
+                  <h3 className="text-brand-black font-bold">{officeLabel}</h3>
+                </div>
+                <p className="text-sm text-muted-foreground">Vitebsk, Belarus</p>
+              </div>
+
+              <div className="p-6 rounded-2xl bg-card border border-border/50">
                 <div className="flex items-center gap-3 mb-5">
                   <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
                     <MapPin size={18} className="text-primary" />
                   </div>
-                  <h3 className="text-brand-black font-bold">{t("contact.ourAddress")}</h3>
+                  <h3 className="text-brand-black font-bold">{parkingLabel}</h3>
                 </div>
                 <div className="space-y-1 text-sm text-muted-foreground mb-5">
                   <p className="text-brand-black font-semibold">Gariūnai Car Market</p>
