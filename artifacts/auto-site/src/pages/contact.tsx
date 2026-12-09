@@ -228,7 +228,7 @@ export default function Contact() {
                 </div>
                 <div className="flex flex-col gap-2">
                   <a
-                    href="https://maps.google.com/?q=Gariu%CC%B3nu%CC%B3+g.+49,+02300+Vilnius"
+                    href="https://maps.app.goo.gl/rAVp9jiiXg5Z9pKRA"
                     target="_blank"
                     rel="noreferrer"
                     className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-primary text-white text-sm font-semibold hover:bg-primary/90 transition-colors"

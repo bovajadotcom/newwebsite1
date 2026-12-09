@@ -347,7 +347,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 </div>
               </div>
               <a
-                href="https://maps.google.com/?q=Gari%C5%ABn%C5%B3+g.+49,+Vilnius+02300"
+                href="https://maps.app.goo.gl/rAVp9jiiXg5Z9pKRA"
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline mt-4"
